@@ -4,6 +4,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, NoSuchElementException
 import allure
 
+# ========================基础操作==============================
 class BasePage:
     def __init__(self, driver: WebDriver, base_url: str = ""):
         self.driver = driver
@@ -45,6 +46,13 @@ class BasePage:
             element.clear()
         element.send_keys(text)
         return self
+
+    @allure.step("上传文件:{file_path}")
+    def upload_file(self, locator, file_path, clear_first=False):
+        element = self.find_element(locator, timeout='5')
+        # 对于文件上传，通常不需要先清空内容
+        element.send_keys(file_path)
+        return self            
 
     @allure.step("后退")
     def back(self):

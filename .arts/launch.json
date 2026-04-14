@@ -1,0 +1,13 @@
+{
+    "configurations": [
+        {
+            "name": "data_in_test",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}\\tests\\data_in_test.py",
+            "currentFileConfiguration": false,
+            "cwd": "${workspaceFolder}\\tests",
+            "addSourceRootsToPythonpath": true
+        }
+    ]
+}

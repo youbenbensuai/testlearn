@@ -15,8 +15,11 @@ def driver(config):
         headless=config["headless"],
         timeout=config["timeout"]
     )
-    yield browser.driver
-    browser.quit()
+    try:
+        yield browser.driver
+    finally:
+        # 确保无论测试是否成功都会关闭浏览器
+        browser.quit()
 
 @pytest.fixture
 def base_url(config):
