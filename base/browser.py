@@ -12,7 +12,7 @@ class Browser:
         self._start()
 
     def _start(self):
-        options = EdgeOptions
+        options = EdgeOptions()
         options.add_argument("--no-sandbox")
         options.add_argument("--disable-dev-shm-usage")
         options.add_argument("--disable-gpu")
@@ -22,7 +22,7 @@ class Browser:
             options.add_argument("--window-size=1920,1080")
 
         service = EdgeService(EdgeChromiumDriverManager().install())
-        self.driver = webdriver.Edge(service=service, options=options)
+        self.driver = webdriver.Edge(service=service)
 
         self.driver.implicitly_wait(self.timeout)
         self.driver.maximize_window()

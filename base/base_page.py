@@ -11,7 +11,7 @@ class BasePage:
         self.timeout = 10
         self.poll_frequency = 0.5
 
-    def find_element(self, locator, timeout: int = None):  # 定位元素
+    def find_element(self, locator, timeout):  # 定位元素
         timeout = timeout or self.timeout
         try:
             return WebDriverWait(self.driver, timeout, self.poll_frequency).until(EC.presence_of_element_located(locator))
@@ -22,7 +22,7 @@ class BasePage:
     def find_elements(self, locator):  # 查找多个元素
         return self.driver.find_elements(*locator)
 
-    def wait_clickable(self, locator, timeout: int = None):  # 可点击
+    def wait_clickable(self, locator, timeout):  # 可点击
         timeout = timeout or self.timeout
         return WebDriverWait(self.driver, timeout, self.poll_frequency).until(EC.presence_of_element_located(locator))
 
@@ -35,12 +35,12 @@ class BasePage:
 
     @allure.step("点击元素：{locator}")
     def click(self, locator):
-        self.wait_clickable(locator).click()
+        self.wait_clickable(locator, timeout= '3').click()
         return self
 
     @allure.step("输入文本:{text}")
     def send_keys(self, locator, text, clear_first=True):
-        element = self.find_element(locator)
+        element = self.find_element(locator, timeout= '5')
         if clear_first:
             element.clear()
         element.send_keys(text)

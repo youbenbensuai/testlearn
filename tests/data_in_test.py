@@ -13,11 +13,9 @@ from pages.login_page import LoginPage
 from base.base_page import BasePage
 
 class DateIn:
-    LoginPage.login_admin()
 
-    @staticmethod
-    def with_hand_use():
+    def with_hand_use(self):
+        LoginPage.login_admin(self)
         BasePage.click(By.XPATH, '//*[@id="root"]/div/div[2]/div[2]/div/div[2]/div/div[1]/div[1]')
-        BasePage.send_keys('//*[@id="name"]', "梅川苦茶")
-        BasePage.send_keys('//*[@id="phone"]', "11188888888")
-
+        BasePage.send_keys(self, locator='//*[@id="name"]', text="梅川苦茶")
+        BasePage.send_keys(self, locator='//*[@id="phone"]', text="11188888888")
